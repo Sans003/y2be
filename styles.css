@@ -67,35 +67,61 @@ h3 {
 }
 
 .table-wrap {
-    width: 100vw;
-    position: relative;
-    left: 50%;
+    width: min(1150px, calc(100vw - 32px));
+    margin: 0 0 20px 50%;
     transform: translateX(-50%);
-    overflow-x: auto;
-    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+@media (min-width: 1190px) {
+    td code { white-space: nowrap; }
 }
 
 table {
+    width: 100%;
+    max-width: none;
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
     border-top: 1px solid #363636;
     border-left: 1px solid #363636;
     border-radius: 8px;
-    width: 925px;
     margin: 0 auto;
+    font-size: clamp(10px, 2.8vw, 16px);
 }
 
 th, td {
     border-right: 1px solid #363636;
     border-bottom: 1px solid #363636;
-    padding: 6px 10px;
+    padding: 0.4em 0.6em;
     text-align: left;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
+
+td code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+th:nth-child(1) { width: 19%; }
+th:nth-child(2) { width: 26%; }
+th:nth-child(3) { width: 55%; }
 
 th {
     background: #e3c5f1;
     color: #3a3a3a;
+}
+
+th:first-child { border-top-left-radius: 8px; }
+th:last-child  { border-top-right-radius: 8px; }
+
+@media (min-width: 800px) {
+    th, td { white-space: nowrap; }
 }
 
 #albums code {
